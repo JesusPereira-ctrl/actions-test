@@ -1,0 +1,12 @@
+name: mi-primer-workflow.yaml # nombre del workflow
+on: # en las siguientes acciones
+  push: # accion push
+    branches: ## ramas
+      - main
+  workflow_dispatch: ## accion automatica
+jobs: # trabajos
+  mi-job: # declaro mi job
+    runs-on: ubuntu-latest # correo en ubuntu lts
+    steps: # pasos
+      - name: Say Hello World # paso decir hola
+        run: echo 'Hello World!' # echo es un comando nativo de linux para imprimir en consola
