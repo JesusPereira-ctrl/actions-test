@@ -12,7 +12,7 @@ jobs: # trabajos
         uses: actions/checkout@v7.0.1 # artefacto que copia mi codigo
 
       - name: setup node # instalar node en mi maquina (node es un entorno de ejection de JS) :)
-        uses: actions/setup-node@v1.4.0 # artefacto de node
+        uses: actions/setup-node@v7.2.0 # artefacto de node
         with: # con
           node-version: '22' # la version 20
 
