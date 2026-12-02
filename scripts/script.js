@@ -1,19 +1,12 @@
-console.log('Comienzo de mi script de ejecucion'); // en este caso voy a hacer un foreach que vaya de 0 a 10
+const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-for (let i = 1; i <= 10; i++) {
-    console.log(i); // facilito :)
+async function start() {
+    console.log('Comienzo de mi script de ejecucion');
+    for (let i = 1; i <= 10; i++) {
+        await esperar(5000);
+        console.log(i);
+    }
+    console.log('Fin de mi script de ejecucion');
 }
 
-// espero que esto imprima
-// 1
-// 2
-// 3
-// 4
-// 5
-// 6
-// 7
-// 8
-// 9
-// 10 :)
-
-console.log('Fin de mi script de ejecucion');
+start();
