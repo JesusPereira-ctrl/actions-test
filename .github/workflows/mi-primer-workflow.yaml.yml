@@ -5,8 +5,16 @@ on: # en las siguientes acciones
       - main
   workflow_dispatch: ## accion automatica
 jobs: # trabajos
-  mi-job: # declaro mi job
-    runs-on: ubuntu-latest # correo en ubuntu lts
+  execute_js_script: # nombre de mi job
+    runs-on: ubuntu-latest # corre esto en un ubuntu lts
     steps: # pasos
-      - name: Say Hello World # paso decir hola
-        run: echo 'Hello World!' # echo es un comando nativo de linux para imprimir en consola
+      - name: copy code # copiar codigo
+        uses: actions/checkout@v7.0.1 # artefacto que copia mi codigo
+
+      - name: setup node # instalar node en mi maquina (node es un entorno de ejection de JS) :)
+        uses: actions/setup-node@v1.4.0 # artefacto de node
+        with: # con
+          node-version: '22' # la version 20
+
+      - name: execute script # ejecutamos el script
+        run: node ./scripts/script.js # comando node para ejecutar el script :)
